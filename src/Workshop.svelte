@@ -90,7 +90,7 @@
           {#if photo==='code'}
             <pre><code>{'void loop() {\n  lerSensores();\n  ajustarMotores();\n}'}</code></pre>
           {:else if !fallback}
-            <img src={'/'+photo+'.jpeg'} {alt}/>
+            <img src={'./'+photo+'.jpeg'} {alt}/>
           {/if}
         </div>
       </div>
@@ -100,7 +100,7 @@
     <div class="screen">
       <canvas bind:this={canvas} class={{ready}} aria-label={steps[stage][0]} onwebglcontextlost={staticMode}></canvas>
       {#if !ready}
-        <img src={'/'+(steps[stage][2]==='code'?'60':steps[stage][2])+'.jpeg'} alt={steps[stage][3]||'Arduino no carrinho'}/>
+        <img src={'./'+(steps[stage][2]==='code'?'60':steps[stage][2])+'.jpeg'} alt={steps[stage][3]||'Arduino no carrinho'}/>
       {/if}
       {#if stage===3 && ready}
         <div class="upload"><code>{'loop() → lerSensores() → ajustarMotores()'.slice(0,Math.ceil(t*93))}</code>

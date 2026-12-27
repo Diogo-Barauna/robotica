@@ -55,14 +55,14 @@
 <svelte:window onkeydown={e=>{if(e.key==='Escape'&&menu){menu=false;menuButton.focus()}}}/>
 {#snippet logo()}
   <a href="#inicio" class="brand flex items-center gap-2" onclick={()=>menu=false}>
-    <img src="/marca.svg" width="52" height="52" alt=""/>
+    <img src="./marca.svg" width="52" height="52" alt=""/>
     <span>Imersão em<strong>Robótica</strong></span>
   </a>
 {/snippet}
 {#snippet portrait(id)}
   <div class="portrait">
     <p class="hint">{guide[id]}</p>
-    <img src={'/'+id+'.webp'} width="1024" height="1024" alt=""/>
+    <img src={'./'+id+'.webp'} width="1024" height="1024" alt=""/>
   </div>
 {/snippet}
 <div class={{paused}}>
@@ -82,7 +82,7 @@
 <div class="journey">
   <section id="inicio" bind:this={hero}>
     <div class="actor" aria-hidden="true">
-      <img hidden={ready} src="/mascote.png" alt=""/>
+      <img hidden={ready} src="./mascote.png" alt=""/>
       <canvas bind:this={canvas} class={{ready}} onwebglcontextlost={()=>ready=false}></canvas>
     </div>
     <div class="stars" aria-hidden="true">
@@ -115,7 +115,7 @@
       <div class="kicker">UFRPE • Unidade Acadêmica de Belo Jardim</div>
       <h2>Uma linha preta, duas rodas e um desafio.</h2>
       <p>A Imersão em Robótica 2.0 apresenta a robótica competitiva a quem está começando. Na oficina Buzz Line, sua dupla monta e programa um carrinho para percorrer uma faixa preta sobre fundo branco no menor tempo possível.</p>
-      <figure><img src="/60.jpeg" alt="Robô seguidor de linha amarelo com rodas, placa e sensores"/><figcaption>Como o robô sabe quando virar? Os sensores leem a pista e o Arduino comanda os motores.</figcaption></figure>
+      <figure><img src="./60.jpeg" alt="Robô seguidor de linha amarelo com rodas, placa e sensores"/><figcaption>Como o robô sabe quando virar? Os sensores leem a pista e o Arduino comanda os motores.</figcaption></figure>
     </div>
     {@render portrait('projeto')}
   </section>
@@ -126,7 +126,7 @@
       <div class="kicker"><Flag size={18}/>Competição em duplas</div>
       <h2>Quem completa a pista em menos tempo?</h2>
       <p>Na disputa final, o robô percorre a pista por conta própria. Cada curva mostra como a dupla ajustou os sensores, a velocidade e as decisões do programa.</p>
-      <figure><img loading="lazy" src="/339.jpeg" alt="Robô na pista de competição com a linha preta em primeiro plano"/><figcaption>A oficina é um primeiro passo para novas equipes. A robótica também está na Olimpíada Brasileira de Robótica, no REC’n’Play em Caruaru e Recife e na Campus Party Nordeste.</figcaption></figure>
+      <figure><img loading="lazy" src="./339.jpeg" alt="Robô na pista de competição com a linha preta em primeiro plano"/><figcaption>A oficina é um primeiro passo para novas equipes. A robótica também está na Olimpíada Brasileira de Robótica, no REC’n’Play em Caruaru e Recife e na Campus Party Nordeste.</figcaption></figure>
     </div>
     {@render portrait('competicao')}
   </section>
@@ -152,7 +152,7 @@
   <h3>Apoiadores</h3>
   <div class="partners grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
     {#each sponsors as name,i}
-      <img loading="lazy" src={'/'+(116+i*3)+(i%3===0||i===5?'.png':'.jpeg')} alt={name}/>
+      <img loading="lazy" src={'./'+(116+i*3)+(i%3===0||i===5?'.png':'.jpeg')} alt={name}/>
     {/each}
   </div>
 </section>

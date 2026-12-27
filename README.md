@@ -1,5 +1,11 @@
 # Imersão em Robótica
 
+## Publicar no GitHub Pages
+
+Em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions**. Envie as alterações para a branch `main`, incluindo `.github/workflows/pages.yml` e `package-lock.json`. O fluxo compila a aplicação e publica somente `dist/`. Para repetir a publicação, abra **Actions → Publicar no GitHub Pages → Run workflow**.
+
+## Desenvolvimento local
+
 Landing page da oficina Buzz Line da UFRPE/UABJ. Usa Svelte 5, Tailwind CSS 4, Vite e Three.js.
 
 Com Node.js 22.12+ ou 24, execute `npm ci` e `npm run dev`. Para gerar o site estático em `dist/`, execute `npm run build`. Use `npm run preview` para conferir o resultado localmente.

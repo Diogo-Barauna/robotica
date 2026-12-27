@@ -11,7 +11,7 @@
 </button>
 <div id="chat" popover="auto" role="dialog" aria-labelledby="chat-title" aria-describedby="chat-note">
   <div class="bar">
-    <img src="/mascote.png" width="52" height="52" alt=""/>
+    <img src="./mascote.png" width="52" height="52" alt=""/>
     <div><strong id="chat-title">Chat da oficina</strong><span>Assistente de IA</span></div>
     <button aria-label="Fechar chat" popovertarget="chat" popovertargetaction="hide"><X size={21}/></button>
   </div>
