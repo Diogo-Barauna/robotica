@@ -101,13 +101,11 @@ footer{padding:28px 0 110px;border-top:1px solid #427dbb77;font-size:14px}
 
 .portrait{position:relative;width:min(42%,540px);aspect-ratio:1;margin-inline:auto;isolation:isolate}
 .portrait img{position:relative;width:100%;filter:drop-shadow(0 14px 18px #00083366)}
-#oficina .portrait{order:-1;align-self:flex-start;margin-top:64px}
-#oficina .hint{border-radius:20px 20px 0 20px}
 @keyframes reveal{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
   .entered :is(.kicker,h2,h3:not(.step h3)){animation:reveal .45s backwards}
   .entered :is(.copy>p,.step,#programacao p,.time,.end>p,.end>a){animation:reveal .45s .15s backwards}
-  .entered :is(figure,.portrait,.partners){animation:reveal .5s .3s backwards}
+  .entered :is(figure,.portrait,.viewer,.partners){animation:reveal .5s .3s backwards}
   .entered:focus-within *{animation:none}
 }
 /* The decoration spans the viewport independently of the content columns. */
@@ -142,16 +140,8 @@ main{container-type:inline-size;overflow-x:clip}
 #oficina .edges{--l:var(--wide);--r:var(--narrow)}
 #programacao .edges{--r:var(--narrow)}
 .end .edges{--l:var(--wide)}
-.workbench{display:none}
 @media(min-width:768px){
-  .workbench{
-    display:block;position:absolute;inset:-30% -14% -22% -27%;pointer-events:none;
-    background:radial-gradient(ellipse 50% 42% at 54% 55%,#075ee9a6,#05317b70 55%,transparent);
-    mask-image:linear-gradient(to right,black 80%,transparent);
-  }
-  .workbench .platform{left:54%;top:81%;width:78%;height:7%;opacity:.78}
   #oficina{padding-block:72px}
-  #oficina:not(:has(.active)){min-height:80svh}
   #oficina{justify-content:flex-end}
   #oficina:before{left:auto;right:0}
   #oficina .copy{padding-left:0;padding-right:clamp(24px,4vw,64px)}
@@ -177,7 +167,7 @@ main{container-type:inline-size;overflow-x:clip}
   .copy{display:contents}
   .copy:before{top:60px}
   .chapter .kicker{max-width:100%}
-  .chapter .portrait,#oficina .portrait{order:0;width:min(62vw,250px);margin:80px auto 0}
+  .chapter .portrait{order:0;width:min(62vw,250px);margin:80px auto 0}
   .portrait .hint{font-size:14px;max-width:78vw;padding:10px 16px}
   .copy>figure,.step{order:1}
   .chapter .copy>p{margin-bottom:0}

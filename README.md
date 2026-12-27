@@ -8,6 +8,8 @@ Após a compilação, `npm test` roda os testes com Playwright e grava capturas 
 
 - `src/App.svelte` reúne o conteúdo da oficina, o menu e as etapas interativas.
 - `src/robot.js` modela o mascote e anima apenas a abertura. A imagem em `public/mascote.png` mantém a abertura visível durante o carregamento e sem WebGL.
+- `src/Workshop.svelte` controla a sequência automática da oficina. Escolher um tópico reproduz só a etapa escolhida. “Continuar” reativa o avanço automático. Ao sair da área visível, a cena suspende a reprodução.
+- `src/assembly.js` desenha a montagem em Three.js. Cada cena usa o índice da etapa e o progresso de 0 a 1 para permitir saltos e repetições. A fiação e a transferência de código são ilustrativas. Sem WebGL, a oficina mostra as fotos e o texto das etapas.
 - As três ilustrações estáticas em `public/*.webp` são geradas a partir do mesmo modelo. Para atualizar as poses, edite `tools/poses.js` e execute `node tools/render.mjs` com o navegador de testes instalado.
 - `src/style.css` controla a identidade visual e as adaptações para celular.
 

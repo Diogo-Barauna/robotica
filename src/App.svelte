@@ -1,8 +1,8 @@
-﻿<script>
-  import { onMount, tick } from 'svelte'
-  import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, Menu, X, Pause, Play, Clock3, Flag, Mouse, ExternalLink } from '@lucide/svelte'
+<script>
+  import Workshop from './Workshop.svelte'
+  import { onMount } from 'svelte'
+  import { ArrowDown, ArrowUp, CalendarDays, Menu, X, Pause, Play, Clock3, Flag, Mouse, ExternalLink } from '@lucide/svelte'
   const links = [['inicio','Início'],['projeto','O projeto'],['oficina','A oficina'],['competicao','Competição']]
-  const hints = ['Vamos separar as peças?', 'Veja como as rodas se encaixam.', 'É hora de ligar os sensores!', 'Como o carrinho decide para onde ir?', 'Experimente uma curva mais fechada.']
   const guide = {
     projeto:'Este é o robô que você vai montar!',
     competicao:'Vamos ver a sua dupla na pista?'
@@ -15,16 +15,10 @@
     ['Teste e ajuste','Observe o carrinho nas curvas. Ajuste a posição dos sensores e a resposta dos motores, teste novamente e compare os trajetos.','339','Robô com os sensores voltados para a faixa preta']
   ]
   const sponsors=['FACEPE','Fundação Bitury','Jardim Digital','UFRPE','Instituto Federal de Pernambuco – Campus Belo Jardim','Instituto Conceição Moura']
-  let selected=$state(0),menu=$state(false),current=$state('inicio'),paused=$state(false)
+  let menu=$state(false),current=$state('inicio'),paused=$state(false)
   let progress=$state(0),ready=$state(false),visible=$state(true)
   
   let canvas,hero,menuButton
-  async function toggleStep(i,button){
-    selected=selected===i?-1:i
-    await tick()
-    if(selected===i && (button.getBoundingClientRect().top<90 || button.getBoundingClientRect().bottom>innerHeight*.55))
-      button.scrollIntoView({block:'start'})
-  }
   onMount(()=>{
     let destroy,disposed=false
     const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -66,12 +60,7 @@
 {/snippet}
 {#snippet portrait(id)}
   <div class="portrait">
-    {#if id==='oficina'}
-      <div class="workbench" aria-hidden="true">
-        <div class="platform"><div></div></div>
-      </div>
-    {/if}
-    <p class="hint">{guide[id]??hints[selected]??'Escolha uma etapa!'}</p>
+    <p class="hint">{guide[id]}</p>
     <img src={'/'+id+'.webp'} width="1024" height="1024" alt=""/>
   </div>
 {/snippet}
@@ -129,29 +118,7 @@
     </div>
     {@render portrait('projeto')}
   </section>
-  <section id="oficina" class="chapter wrap">
-    <div class="edges" aria-hidden="true"><i></i></div>
-    <div class="copy">
-      <div class="kicker">A oficina</div><h2>Da bancada à pista</h2>
-      <p>Explore cada etapa da construção do robô.</p>
-      {#each steps as [title,body,photo,alt],i}
-        <div class={['step',{active:i===selected}]}>
-          <h3><button aria-expanded={selected===i} aria-controls={'step'+i} onclick={event=>toggleStep(i,event.currentTarget)}>
-            <span>0{i+1}</span>{title}<ChevronDown size={21}/>
-          </button></h3>
-          <div id={'step'+i} hidden={selected!==i}>
-            <p>{body}</p>
-            {#if photo==='code'}
-              <pre><code>{'void loop() {\n  lerSensores();\n  ajustarMotores();\n}'}</code></pre>
-            {:else}
-              <img loading="lazy" src={'/'+photo+'.jpeg'} {alt}/>
-            {/if}
-          </div>
-        </div>
-      {/each}
-    </div>
-    {@render portrait('oficina')}
-  </section>
+  <Workshop {steps} bind:paused/>
   <section id="competicao" class="chapter wrap">
     <div class="edges" aria-hidden="true"><i></i></div>
     <div class="copy">
