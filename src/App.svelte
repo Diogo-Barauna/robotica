@@ -1,4 +1,4 @@
-<script>
+﻿<script>
   import { onMount, tick } from 'svelte'
   import { ArrowDown, ArrowUp, CalendarDays, ChevronDown, Menu, X, Pause, Play, Clock3, Flag, Mouse, ExternalLink } from '@lucide/svelte'
   const links = [['inicio','Início'],['projeto','O projeto'],['oficina','A oficina'],['competicao','Competição']]
@@ -17,8 +17,8 @@
   const sponsors=['FACEPE','Fundação Bitury','Jardim Digital','UFRPE','Instituto Federal de Pernambuco – Campus Belo Jardim','Instituto Conceição Moura']
   let selected=$state(0),menu=$state(false),current=$state('inicio'),paused=$state(false)
   let progress=$state(0),ready=$state(false),visible=$state(true)
-  let clipTop=$state(0),clipBottom=$state(0)
-  let canvas,hero,journey,menuButton
+  
+  let canvas,hero,menuButton
   async function toggleStep(i,button){
     selected=selected===i?-1:i
     await tick()
@@ -32,26 +32,25 @@
     motion()
     media.addEventListener('change',motion)
     const sections=[...document.querySelectorAll('main section[id]')]
-    const workshop=document.getElementById('oficina')
     const update=()=>{
-      const {top,bottom}=workshop.getBoundingClientRect()
-      const height=hero.offsetHeight
-      const center=height*.53
-      current=sections.filter(s=>s.getBoundingClientRect().top<=center).at(-1)?.id||'inicio'
-      // Keep the mascot clear of the next column as the sections pass each other.
-      clipTop=Math.max(0,top>center?0:bottom>center?top:bottom)
-      clipBottom=Math.max(0,height-(top>center?top:bottom>center?bottom:height))
-      progress=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.62)))
-      visible=journey.getBoundingClientRect().bottom>0
+      current=sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.5).at(-1)?.id||'inicio'
+      progress=Math.min(1,scrollY/hero.offsetHeight)
+      visible=hero.getBoundingClientRect().bottom>0
     }
     update()
-    const observer=new ResizeObserver(update)
-    observer.observe(workshop)
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting) continue
+        entry.target.classList.add('entered')
+        observer.unobserve(entry.target)
+      }
+    })
+    document.querySelectorAll('main section:not(#inicio)').forEach(section=>observer.observe(section))
     window.addEventListener('scroll',update,{passive:true})
     window.addEventListener('resize',update)
     import('./robot.js').then(({createRobot})=>{
       if(disposed||!canvas.getContext('webgl2',{alpha:true,antialias:true}))return
-      destroy=createRobot(canvas,()=>({paused:paused||!visible,progress}))
+      destroy=createRobot(canvas,()=>({paused:paused||!visible}))
       ready=true
     }).catch(()=>ready=false)
     return ()=>{disposed=true;observer.disconnect();destroy?.();window.removeEventListener('scroll',update);window.removeEventListener('resize',update);media.removeEventListener('change',motion)}
@@ -64,6 +63,17 @@
     <img src="/marca.svg" width="52" height="52" alt=""/>
     <span>Imersão em<strong>Robótica</strong></span>
   </a>
+{/snippet}
+{#snippet portrait(id)}
+  <div class="portrait">
+    {#if id==='oficina'}
+      <div class="workbench" aria-hidden="true">
+        <div class="platform"><div></div></div>
+      </div>
+    {/if}
+    <p class="hint">{guide[id]??hints[selected]??'Escolha uma etapa!'}</p>
+    <img src={'/'+id+'.webp'} width="1024" height="1024" alt=""/>
+  </div>
 {/snippet}
 <div class={{paused}}>
 <header class={{solid:progress>.04||menu}}>
@@ -79,19 +89,12 @@
   </div>
 </header>
 <main>
-<div class="journey" bind:this={journey}>
-  <div class={['stage',{leftward:current==='oficina'}]} aria-hidden="true" style:--p={progress} style:--clip-top={clipTop+'px'} style:--clip-bottom={clipBottom+'px'}>
-    <div class="actor">
+<div class="journey">
+  <section id="inicio" bind:this={hero}>
+    <div class="actor" aria-hidden="true">
       <img hidden={ready} src="/mascote.png" alt=""/>
       <canvas bind:this={canvas} class={{ready}} onwebglcontextlost={()=>ready=false}></canvas>
-      {#if current==='oficina'||guide[current]}
-        {#key current+selected}
-          <p class="hint">{guide[current]??hints[selected]??'Escolha uma etapa!'}</p>
-        {/key}
-      {/if}
     </div>
-  </div>
-  <section id="inicio" bind:this={hero}>
     <div class="stars" aria-hidden="true">
       {#each Array(165) as _,i}
         <i style:left={((i*79.373)%100)+'%'} style:top={((i*i*13.573)%100)+'%'} style:opacity={.18+(i%7)/10} style:width={(i%5===0?3:1.5)+'px'}></i>
@@ -117,14 +120,17 @@
     <a class="scroll items-center gap-2 hidden md:flex" href="#projeto"><Mouse size={19}/>Role para explorar</a>
   </section>
   <section id="projeto" class="chapter wrap">
+    <div class="edges" aria-hidden="true"><i></i></div>
     <div class="copy">
       <div class="kicker">UFRPE • Unidade Acadêmica de Belo Jardim</div>
       <h2>Uma linha preta, duas rodas e um desafio.</h2>
       <p>A Imersão em Robótica 2.0 apresenta a robótica competitiva a quem está começando. Na oficina Buzz Line, sua dupla monta e programa um carrinho para percorrer uma faixa preta sobre fundo branco no menor tempo possível.</p>
       <figure><img src="/60.jpeg" alt="Robô seguidor de linha amarelo com rodas, placa e sensores"/><figcaption>Como o robô sabe quando virar? Os sensores leem a pista e o Arduino comanda os motores.</figcaption></figure>
     </div>
+    {@render portrait('projeto')}
   </section>
   <section id="oficina" class="chapter wrap">
+    <div class="edges" aria-hidden="true"><i></i></div>
     <div class="copy">
       <div class="kicker">A oficina</div><h2>Da bancada à pista</h2>
       <p>Explore cada etapa da construção do robô.</p>
@@ -144,17 +150,21 @@
         </div>
       {/each}
     </div>
+    {@render portrait('oficina')}
   </section>
   <section id="competicao" class="chapter wrap">
+    <div class="edges" aria-hidden="true"><i></i></div>
     <div class="copy">
       <div class="kicker"><Flag size={18}/>Competição em duplas</div>
       <h2>Quem completa a pista em menos tempo?</h2>
       <p>Na disputa final, o robô percorre a pista por conta própria. Cada curva mostra como a dupla ajustou os sensores, a velocidade e as decisões do programa.</p>
       <figure><img loading="lazy" src="/339.jpeg" alt="Robô na pista de competição com a linha preta em primeiro plano"/><figcaption>A oficina é um primeiro passo para novas equipes. A robótica também está na Olimpíada Brasileira de Robótica, no REC’n’Play em Caruaru e Recife e na Campus Party Nordeste.</figcaption></figure>
     </div>
+    {@render portrait('competicao')}
   </section>
 </div>
 <section id="programacao">
+    <div class="edges" aria-hidden="true"><i></i></div>
   <div class="wrap grid md:grid-cols-2 gap-10 items-center">
     <div><div class="kicker"><CalendarDays size={19}/>Buzz Line</div><h2>Programação</h2><p>Horários de referência da oficina</p></div>
     <div>
@@ -165,6 +175,7 @@
   </div>
 </section>
 <section class="wrap end">
+    <div class="edges" aria-hidden="true"><i></i></div>
   <h2>Continue praticando</h2>
   <p>No simulador do Tinkercad, você pode montar circuitos virtuais e experimentar a programação do Arduino em casa.</p>
   <a class="primary" href="https://www.tinkercad.com/circuits" target="_blank" rel="noreferrer">Abrir o Tinkercad <ExternalLink size={18}/></a>
@@ -181,3 +192,4 @@
 <footer class="wrap flex justify-between items-center">{@render logo()}<a class="flex gap-2 items-center" href="#inicio">Voltar ao topo <ArrowUp size={18}/></a></footer>
 <button class="pause" aria-label={paused?'Retomar animações':'Pausar animações'} title={paused?'Retomar animações':'Pausar animações'} onclick={()=>paused=!paused}>{#if paused}<Play size={16} fill="currentColor"/>{:else}<Pause size={16} fill="currentColor"/>{/if}</button>
 </div>
+

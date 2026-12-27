@@ -7,7 +7,8 @@ Com Node.js 22.12+ ou 24, execute `npm ci` e `npm run dev`. Para gerar o site es
 Após a compilação, `npm test` roda os testes com Playwright e grava capturas em `.test/`. No Windows usa o Edge instalado. Em outros sistemas, instale o Chromium pelo Playwright com `npx playwright install chromium`.
 
 - `src/App.svelte` reúne o conteúdo da oficina, o menu e as etapas interativas.
-- `src/robot.js` modela e anima o mascote. A imagem em `public/mascote.png` mantém a abertura visível durante o carregamento e sem WebGL.
+- `src/robot.js` modela o mascote e anima apenas a abertura. A imagem em `public/mascote.png` mantém a abertura visível durante o carregamento e sem WebGL.
+- As três ilustrações estáticas em `public/*.webp` são geradas a partir do mesmo modelo. Para atualizar as poses, edite `tools/poses.js` e execute `node tools/render.mjs` com o navegador de testes instalado.
 - `src/style.css` controla a identidade visual e as adaptações para celular.
 
 As fotos e marcas de apoio vêm da apresentação fornecida pelo projeto. A programação reproduz os horários da apresentação, sem data de nova turma. Antes de uma nova edição, revise a seção `programacao`.

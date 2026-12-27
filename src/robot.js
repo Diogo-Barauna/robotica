@@ -1,8 +1,7 @@
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
-export function createRobot(canvas, state) {
-  const renderer = new T.WebGLRenderer({ canvas, alpha:true, antialias:true })
+export function createModel() {
   const scene = new T.Scene()
   const camera = new T.PerspectiveCamera(30,1,.1,50)
   camera.position.z=10
@@ -99,25 +98,29 @@ export function createRobot(canvas, state) {
   lamp(0xfff6eb,2.13,-4,6,5)
   lamp(0x42cfff,4,4,3,-3)
   lamp(0x007aff,3,-3,-4,0)
-  let t=0,last=0,frame,scroll=0
+  return {scene,camera,root,arms,head,texture,group,box,line,mesh,ball,shell,white,navy,blue,joint,light}
+}
+
+export function createRobot(canvas, state) {
+  const renderer = new T.WebGLRenderer({ canvas, alpha:true, antialias:true })
+  const {scene,camera,root,arms,head,texture}=createModel()
+  let t=0,last=0,frame
   const resize=new ResizeObserver(()=>{
     const size=canvas.clientWidth
     renderer.setSize(Math.min(1150,Math.round(size*devicePixelRatio)),Math.min(1150,Math.round(size*devicePixelRatio)),false)
     draw()
   })
   function draw(){
-    const {progress,paused}=state()
-    scroll=paused?0:progress
     const wave=Math.max(0,1-t/3)
     root.position.y=-.125+.073*Math.sin(t*2.25)
-    root.rotation.y=-.17+.105*Math.sin(t*1.4)-.48*scroll
+    root.rotation.y=-.17+.105*Math.sin(t*1.4)
     root.rotation.z=.046*Math.sin(t*1.7)-.035
     head.rotation.z=.113+.065*Math.sin(t*1.65)
     head.rotation.y=.085*Math.cos(t*1.25)
     head.rotation.x=.038*Math.sin(t*2)
-    arms[0].rotation.z=-.54+.09*Math.sin(t*2)-scroll*1.04
+    arms[0].rotation.z=-.54+.09*Math.sin(t*2)
     arms[0].rotation.x=-.36
-    arms[1].rotation.z=1.97+.22*Math.sin(t*2.4)+wave*.34*Math.sin(t*7)-scroll*1.45
+    arms[1].rotation.z=1.97+.22*Math.sin(t*2.4)+wave*.34*Math.sin(t*7)
     arms[1].rotation.x=-.58
     renderer.render(scene,camera)
   }
