@@ -1,2 +1,14 @@
-# robotica
+# Imersão em Robótica
+
+Landing page da oficina Buzz Line da UFRPE/UABJ. Usa Svelte 5, Tailwind CSS 4, Vite e Three.js.
+
+Com Node.js 22.12+ ou 24, execute `npm ci` e `npm run dev`. Para gerar o site estático em `dist/`, execute `npm run build`. Use `npm run preview` para conferir o resultado localmente.
+
+Após a compilação, `npm test` roda os testes com Playwright e grava capturas em `.test/`. No Windows usa o Edge instalado. Em outros sistemas, instale o Chromium pelo Playwright com `npx playwright install chromium`.
+
+- `src/App.svelte` reúne o conteúdo da oficina, o menu e as etapas interativas.
+- `src/robot.js` modela e anima o mascote. A imagem em `public/mascote.png` mantém a abertura visível durante o carregamento e sem WebGL.
+- `src/style.css` controla a identidade visual e as adaptações para celular.
+
+As fotos e marcas de apoio vêm da apresentação fornecida pelo projeto. A programação reproduz os horários da apresentação, sem data de nova turma. Antes de uma nova edição, revise a seção `programacao`.
 
