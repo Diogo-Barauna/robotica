@@ -56,8 +56,8 @@ h1 b{display:block;margin-top:.11em;font-size:min(13.3vw,calc(var(--h)*.185));le
 .intro p{font:550 clamp(20px,2.8svh,36px)/1.3 var(--font-display);letter-spacing:-.035em}
 .primary{@apply inline-flex items-center justify-center gap-3 rounded-full bg-sun text-[#031637] font-bold transition hover:bg-[#ffe568];padding:16px 28px;margin-top:clamp(15px,2.5svh,32px);box-shadow:0 4px 26px #ffcb0026}
 .scroll,.pause{bottom:32px;font-size:14px;color:#c8ddfc}
-.scroll{left:6%}
-.pause{position:fixed;right:5.8%;border-radius:50%;background:#051c43d9;width:42px;height:42px;border:1px solid #8dcaff77;display:grid;place-items:center;z-index:12}
+.scroll{left:calc(2vw + 60px)}
+.pause{position:fixed;left:2vw;bottom:calc(22px + env(safe-area-inset-bottom));border-radius:50%;background:#051c43d9;width:42px;height:42px;border:1px solid #8dcaff77;display:grid;place-items:center;z-index:12}
 .chapter{min-height:95svh;padding:96px 0;display:flex;align-items:center;position:relative}
 .chapter:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(#1563be,#44d7ff,#1563be);box-shadow:0 0 12px #1563be}
 .copy{width:50%;padding-left:clamp(24px,4vw,64px);position:relative}
@@ -162,7 +162,7 @@ main{container-type:inline-size;overflow-x:clip}
   .circuit{width:34%;top:51%}
   .platform{width:80vw;height:6%;top:74%}
   .intro{top:79%}.intro p{font-size:clamp(17px,5vw,23px)}
-  .pause{right:14px;bottom:15px;width:36px;height:36px}
+  .pause{left:14px;bottom:calc(21px + env(safe-area-inset-bottom));width:36px;height:36px}
   .chapter{min-height:0;padding:56px 0 56px 20px;flex-direction:column;align-items:stretch}
   .copy{display:contents}
   .copy:before{top:60px}

@@ -1,5 +1,6 @@
 <script>
   import Workshop from './Workshop.svelte'
+  import Chat from './Chat.svelte'
   import { onMount } from 'svelte'
   import { ArrowDown, ArrowUp, CalendarDays, Menu, X, Pause, Play, Clock3, Flag, Mouse, ExternalLink } from '@lucide/svelte'
   const links = [['inicio','Início'],['projeto','O projeto'],['oficina','A oficina'],['competicao','Competição']]
@@ -158,5 +159,6 @@
 </main>
 <footer class="wrap flex justify-between items-center">{@render logo()}<a class="flex gap-2 items-center" href="#inicio">Voltar ao topo <ArrowUp size={18}/></a></footer>
 <button class="pause" aria-label={paused?'Retomar animações':'Pausar animações'} title={paused?'Retomar animações':'Pausar animações'} onclick={()=>paused=!paused}>{#if paused}<Play size={16} fill="currentColor"/>{:else}<Pause size={16} fill="currentColor"/>{/if}</button>
+<Chat/>
 </div>
 
